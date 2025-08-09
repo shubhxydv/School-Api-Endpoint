@@ -1,0 +1,424 @@
+{
+  "info": {
+    "name": "School Management API - Complete Collection",
+    "description": "Comprehensive API collection for School Management System with all endpoints and test cases",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "user_lat",
+      "value": "13.0358",
+      "type": "string"
+    },
+    {
+      "key": "user_lng",
+      "value": "80.2440",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Checks",
+      "item": [
+        {
+          "name": "API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Database Test",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/test-db",
+              "host": ["{{base_url}}"],
+              "path": ["test-db"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API Routes Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/",
+              "host": ["{{base_url}}"],
+              "path": ["api", ""]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "School Management",
+      "item": [
+        {
+          "name": "Add School - Basic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Green Valley High School\",\n  \"address\": \"123 Oak Street, Chennai, Tamil Nadu, India\",\n  \"latitude\": 13.0827,\n  \"longitude\": 80.2707\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/addSchool",
+              "host": ["{{base_url}}"],
+              "path": ["api", "addSchool"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add School - Complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"International Academy of Excellence\",\n  \"address\": \"456 Pine Road, T. Nagar, Chennai, Tamil Nadu, India\",\n  \"latitude\": 13.0358,\n  \"longitude\": 80.2440,\n  \"phone\": \"+91-44-12345678\",\n  \"email\": \"info@iae.edu.in\",\n  \"website\": \"https://www.iae.edu.in\",\n  \"established_year\": 1995,\n  \"school_type\": \"international\",\n  \"student_capacity\": 1200,\n  \"grade_levels\": \"K-12\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/addSchool",
+              "host": ["{{base_url}}"],
+              "path": ["api", "addSchool"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add School - Validation Error",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"A\",\n  \"address\": \"123\",\n  \"latitude\": 95,\n  \"longitude\": 185\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/addSchool",
+              "host": ["{{base_url}}"],
+              "path": ["api", "addSchool"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Schools - Nearby",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/listSchools?latitude={{user_lat}}&longitude={{user_lng}}&limit=10&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "listSchools"],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "{{user_lat}}"
+                },
+                {
+                  "key": "longitude",
+                  "value": "{{user_lng}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Schools - With Radius Filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/listSchools?latitude={{user_lat}}&longitude={{user_lng}}&limit=10&radius=5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "listSchools"],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "{{user_lat}}"
+                },
+                {
+                  "key": "longitude",
+                  "value": "{{user_lng}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "radius",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Schools - Private Only",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/listSchools?latitude={{user_lat}}&longitude={{user_lng}}&school_type=private",
+              "host": ["{{base_url}}"],
+              "path": ["api", "listSchools"],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "{{user_lat}}"
+                },
+                {
+                  "key": "longitude",
+                  "value": "{{user_lng}}"
+                },
+                {
+                  "key": "school_type",
+                  "value": "private"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get School By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/schools/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "schools", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update School",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+91-44-98765432\",\n  \"email\": \"updated@school.edu.in\",\n  \"student_capacity\": 1500,\n  \"website\": \"https://www.updated-school.edu.in\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/schools/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "schools", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Schools - By Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/schools/search?query=green&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "schools", "search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "green"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Schools - By Location",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/schools/search?query=chennai&school_type=international",
+              "host": ["{{base_url}}"],
+              "path": ["api", "schools", "search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "chennai"
+                },
+                {
+                  "key": "school_type",
+                  "value": "international"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get School Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/schools/stats",
+              "host": ["{{base_url}}"],
+              "path": ["api", "schools", "stats"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete School (Soft Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/schools/2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "schools", "2"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Test Cases",
+      "item": [
+        {
+          "name": "Invalid School ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/schools/abc",
+              "host": ["{{base_url}}"],
+              "path": ["api", "schools", "abc"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Non-existent School",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/schools/9999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "schools", "9999"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Coordinates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/listSchools?latitude=invalid&longitude=invalid",
+              "host": ["{{base_url}}"],
+              "path": ["api", "listSchools"],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "invalid"
+                },
+                {
+                  "key": "longitude",
+                  "value": "invalid"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Search Query",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/schools/search?query=",
+              "host": ["{{base_url}}"],
+              "path": ["api", "schools", "search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 - Invalid Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/invalid-endpoint",
+              "host": ["{{base_url}}"],
+              "path": ["api", "invalid-endpoint"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
